@@ -14,13 +14,20 @@
 header{padding:24px 20px 16px;text-align:center}h1{margin:0;font-size:27px;color:var(--deep)}.sub{font-size:12px;letter-spacing:2px;color:#a65e7d}
 main{max-width:620px;margin:auto;padding:0 15px 90px}.hero{background:linear-gradient(135deg,#f8dce9,#fcebf2);border-radius:24px;padding:22px;text-align:center;box-shadow:0 8px 24px #c65b8a18}
 .heart{font-size:42px}.couple{font-size:22px;font-weight:750;margin:4px}.muted{color:#a65e7d;font-size:13px}.days{font-size:34px;font-weight:800;margin:15px 0 0}
-.tabs{display:flex;gap:7px;overflow:auto;padding:14px 0}.tab{border:0;border-radius:999px;padding:10px 14px;background:white;color:var(--deep);white-space:nowrap;font-weight:650}.tab.active,.primary{background:var(--pink);color:white}
+.tabs{display:flex;gap:7px;overflow:auto;padding:14px 0;scrollbar-width:thin}.tab{border:0;border-radius:999px;padding:10px 14px;background:white;color:var(--deep);white-space:nowrap;font-weight:650}.tab.active,.primary{background:var(--pink);color:white}
 .panel{background:white;border-radius:20px;padding:18px;margin:10px 0;box-shadow:0 5px 20px #873e6210}.panel h2{font-size:19px;margin:0 0 12px}
-textarea,input{width:100%;border:1px solid #efc9d9;border-radius:13px;padding:13px;font:inherit;color:var(--deep);background:#fffafd}textarea{min-height:100px;resize:vertical}
+textarea,input,select{width:100%;border:1px solid #efc9d9;border-radius:13px;padding:13px;font:inherit;color:var(--deep);background:#fffafd}textarea{min-height:100px;resize:vertical}
 button{font:inherit;cursor:pointer}.primary{border:0;border-radius:13px;padding:12px 16px;font-weight:700;width:100%;margin-top:10px}
-.entry{padding:13px;background:var(--pale);border-radius:13px;margin:9px 0;white-space:pre-wrap}.entry small{display:block;color:#a65e7d;margin-top:7px}
-.moods{display:flex;gap:7px;flex-wrap:wrap}.moods button{border:1px solid #efc9d9;background:#fffafd;border-radius:12px;padding:10px}.moods button.selected{background:var(--soft);border-color:var(--pink)}
+.secondary{border:1px solid #efc9d9;border-radius:13px;padding:10px 13px;background:#fffafd;color:var(--deep);font-weight:650}
+.entry{padding:13px;background:var(--pale);border-radius:13px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}.entry small{display:block;color:#a65e7d;margin-top:7px}
+.moods,.choices{display:flex;gap:7px;flex-wrap:wrap}.moods button,.choices button{border:1px solid #efc9d9;background:#fffafd;border-radius:12px;padding:10px;color:var(--deep)}.moods button.selected,.choices button.selected{background:var(--soft);border-color:var(--pink)}
 .note{font-size:13px;color:#9c6680;line-height:1.5}.hidden{display:none}.foot{text-align:center;font-size:12px;color:#a65e7d;padding:18px}
+.chatbox{background:#fffafd;border:1px solid #f3d8e4;border-radius:15px;padding:10px;max-height:330px;overflow:auto}
+.bubble{max-width:88%;padding:10px 13px;border-radius:15px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.k{background:#f8dce9;margin-left:auto;border-bottom-right-radius:4px}.bubble.m{background:#f1edf5;margin-right:auto;border-bottom-left-radius:4px}
+.bubble small{display:block;font-size:10px;color:#9c6680;margin-top:5px}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}.game-card{background:linear-gradient(135deg,#fff0f5,#fffafd);border:1px solid #f3d8e4;border-radius:16px;padding:14px;margin:10px 0}.game-card h3{margin:0 0 8px}.result{background:#fff0f5;border-radius:13px;padding:12px;margin-top:12px;line-height:1.5}
+@media(min-width:520px){.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game-grid .game-card{margin:0}}
 </style>
 </head>
 <body>
@@ -31,13 +38,70 @@ button{font:inherit;cursor:pointer}.primary{border:0;border-radius:13px;padding:
 <div class="muted">Every love story is beautiful, but ours is my favourite.</div>
 <div class="days" id="days">♡</div><div class="muted">days together since 20 June 2025</div>
 </section>
-<nav class="tabs">
-<button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="notes">Love notes</button><button class="tab" data-tab="diary">Diary</button><button class="tab" data-tab="mood">Mood</button><button class="tab" data-tab="surprise">Surprise</button>
+<nav class="tabs" aria-label="App sections">
+<button class="tab active" data-tab="home">Home</button>
+<button class="tab" data-tab="notes">Love notes</button>
+<button class="tab" data-tab="diary">Diary</button>
+<button class="tab" data-tab="mood">Mood</button>
+<button class="tab" data-tab="messages">Messages 💬</button>
+<button class="tab" data-tab="games">Couple games 🎮</button>
+<button class="tab" data-tab="surprise">Surprise</button>
 </nav>
-<section id="home" class="panel"><h2>Welcome home, love! 💕</h2><p>Even on difficult days, we're on the same team. Let's keep listening, understanding and choosing each other.</p><p class="note">This first version saves entries on this phone only. Shared live syncing between two phones will be connected in a later step.</p></section>
+<section id="home" class="panel"><h2>Welcome home, love! 💕</h2><p>Even on difficult days, we're on the same team. Let's keep listening, understanding and choosing each other.</p><p class="note">Messages, notes and game progress in this version are saved on this device only. To share live messages and results between two phones, we must connect a secure online database and partner accounts in a later step.</p></section>
 <section id="notes" class="panel hidden"><h2>Love notes 💌</h2><textarea id="noteText" placeholder="Hey love, I just wanted to tell you..."></textarea><button class="primary" id="saveNote">Save love note ♡</button><div id="notesList"></div></section>
 <section id="diary" class="panel hidden"><h2>Our little diary 📖</h2><textarea id="diaryText" placeholder="Today we laughed because..."></textarea><button class="primary" id="saveDiary">Save memory ♡</button><div id="diaryList"></div></section>
 <section id="mood" class="panel hidden"><h2>How are you feeling today?</h2><div class="moods" id="moods"><button>😊 Happy</button><button>🥰 Loved</button><button>🥺 Missing you</button><button>😔 Sad</button></div><p id="moodStatus" class="note">Choose your mood for today.</p></section>
+
+<section id="messages" class="panel hidden">
+<h2>Our private messages 💬</h2>
+<p class="note">Choose who is sending on this device. This is a local preview: messages will not reach the other phone until online syncing is connected.</p>
+<label for="sender">Sending as</label>
+<select id="sender"><option value="Koustav">Koustav</option><option value="Maoumaa">Maoumaa</option></select>
+<div id="chatList" class="chatbox" aria-live="polite"><p class="note">Your little conversation starts here. ♡</p></div>
+<textarea id="messageText" placeholder="Write a message to your favourite person..." style="min-height:75px;margin-top:10px"></textarea>
+<button class="primary" id="sendMessage">Send message 💗</button>
+<div class="game-card"><h3>🎁 Send a surprise message</h3><div class="choices" id="surpriseChoices">
+<button data-message="Just a reminder: you are loved. ♡">You are loved</button>
+<button data-message="Sending you the biggest virtual hug! 🤗">Virtual hug</button>
+<button data-message="If I could choose again, I'd still choose you. 💗">I'd choose you</button>
+</div></div>
+<button class="secondary" id="clearChat">Clear messages on this device</button>
+</section>
+
+<section id="games" class="panel hidden">
+<h2>Couple games 🎮</h2>
+<p class="note">Play together, take turns and keep it kind. These mini-games work on this device.</p>
+<div class="game-grid">
+<div class="game-card">
+<h3>💗 Love Quiz</h3><p id="quizQuestion">What would make an ordinary day feel special?</p>
+<div class="choices" id="quizChoices">
+<button>Doing something together</button><button>A thoughtful message</button><button>A little surprise</button><button>Quiet time together</button>
+</div><div id="quizResult" class="result hidden"></div>
+<button class="primary" id="nextQuiz">Next question</button>
+</div>
+<div class="game-card">
+<h3>🌶️ Truth or Dare</h3><p id="todPrompt">Ready for a little fun?</p>
+<div class="choices"><button id="truthBtn">Truth</button><button id="dareBtn">Dare</button></div>
+</div>
+<div class="game-card">
+<h3>💕 This or That</h3><p id="thisQuestion">Choose your date:</p>
+<div class="choices" id="thisChoices"><button>Sunset walk 🌇</button><button>Cosy movie night 🍿</button></div>
+<div id="thisResult" class="result hidden"></div><button class="primary" id="nextThis">Next pair</button>
+</div>
+<div class="game-card">
+<h3>🤔 Guess My Answer</h3><p id="guessQuestion">Which little thing makes me smile fastest?</p>
+<input id="guessInput" placeholder="Write what you think..." maxlength="120">
+<button class="primary" id="checkGuess">Reveal my answer</button>
+<div id="guessResult" class="result hidden"></div>
+</div>
+<div class="game-card">
+<h3>🌷 Daily Love Challenge</h3><p id="dailyChallenge">Today's little challenge</p>
+<button class="primary" id="completeChallenge">We did it! ♡</button>
+<div id="dailyResult" class="result hidden"></div>
+</div>
+</div>
+</section>
+
 <section id="surprise" class="panel hidden"><h2>A little surprise 🎁</h2><p style="font-size:38px;text-align:center">🌷💗🌷</p><p style="text-align:center">You are my favourite person. I want us to keep learning, laughing and growing together. Forever us. ♡</p></section>
 <div class="foot">Made with love · Our Little World ♡</div>
 </main>
@@ -45,13 +109,61 @@ button{font:inherit;cursor:pointer}.primary{border:0;border-radius:13px;padding:
 const start = new Date(2025,5,20); const today = new Date(); const count = Math.max(0,Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/86400000));
 document.getElementById('days').textContent=count+' days';
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('main section.panel').forEach(s=>s.classList.add('hidden'));document.getElementById(b.dataset.tab).classList.remove('hidden')}));
-function load(key,target){let arr=JSON.parse(localStorage.getItem(key)||'[]');document.getElementById(target).innerHTML='';arr.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='entry';d.textContent=x.text;let sm=document.createElement('small');sm.textContent=x.date;d.appendChild(sm);document.getElementById(target).appendChild(d)})}
-function save(key,input,target){let el=document.getElementById(input),v=el.value.trim();if(!v)return;let arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push({text:v,date:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(arr));el.value='';load(key,target)}
+function read(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+function load(key,target){let arr=read(key),box=document.getElementById(target);box.innerHTML='';arr.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='entry';d.textContent=x.text;let sm=document.createElement('small');sm.textContent=x.date;d.appendChild(sm);box.appendChild(d)})}
+function save(key,input,target){let el=document.getElementById(input),v=el.value.trim();if(!v)return;let arr=read(key);arr.push({text:v,date:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(arr));el.value='';load(key,target)}
 document.getElementById('saveNote').onclick=()=>save('olw_notes','noteText','notesList');
 document.getElementById('saveDiary').onclick=()=>save('olw_diary','diaryText','diaryList');
 load('olw_notes','notesList');load('olw_diary','diaryList');
 document.querySelectorAll('#moods button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#moods button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');localStorage.setItem('olw_mood',b.textContent);document.getElementById('moodStatus').textContent='Today you feel: '+b.textContent});
 if(localStorage.getItem('olw_mood'))document.getElementById('moodStatus').textContent='Today you feel: '+localStorage.getItem('olw_mood');
+
+function renderChat(){
+ const box=document.getElementById('chatList'),items=read('olw_messages');box.innerHTML='';
+ if(!items.length){let p=document.createElement('p');p.className='note';p.textContent='Your little conversation starts here. ♡';box.appendChild(p);return}
+ items.forEach(m=>{let b=document.createElement('div');b.className='bubble '+(m.sender==='Koustav'?'k':'m');b.textContent=m.text;let sm=document.createElement('small');sm.textContent=m.sender+' · '+m.date;b.appendChild(sm);box.appendChild(b)});box.scrollTop=box.scrollHeight;
+}
+function sendMessage(text){
+ const value=(text??document.getElementById('messageText').value).trim();if(!value)return;
+ const items=read('olw_messages');items.push({sender:document.getElementById('sender').value,text:value,date:new Date().toLocaleString()});
+ localStorage.setItem('olw_messages',JSON.stringify(items));document.getElementById('messageText').value='';renderChat();
+}
+document.getElementById('sendMessage').onclick=()=>sendMessage();
+document.getElementById('messageText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
+document.querySelectorAll('#surpriseChoices button').forEach(b=>b.onclick=()=>sendMessage(b.dataset.message));
+document.getElementById('clearChat').onclick=()=>{if(confirm('Clear all messages saved on this device?')){localStorage.removeItem('olw_messages');renderChat()}};
+renderChat();
+
+const quiz=[
+ {q:'What would make an ordinary day feel special?',a:['Doing something together','A thoughtful message','A little surprise','Quiet time together']},
+ {q:'When one of us has a difficult day, what helps most?',a:['A patient listener','A warm hug','A funny distraction','Some quiet space, then a talk']},
+ {q:'Which memory should we make next?',a:['A spontaneous day trip','A home-cooked meal','A photo-filled walk','A handwritten letter']},
+ {q:'What is the sweetest little gesture?',a:['Remembering small details','Checking in during the day','Making time for each other','Saying thank you']},
+ {q:'Pick a perfect cosy evening:',a:['A movie and snacks','Music and conversation','Cooking together','A long evening walk']}
+];let qi=0;
+function showQuiz(){let q=quiz[qi];document.getElementById('quizQuestion').textContent=q.q;let box=document.getElementById('quizChoices');box.innerHTML='';q.a.forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('quizResult').textContent='Your choice: '+a+' — now ask your partner what they would choose! ♡';document.getElementById('quizResult').classList.remove('hidden')};box.appendChild(b)});document.getElementById('quizResult').classList.add('hidden')}
+document.getElementById('nextQuiz').onclick=()=>{qi=(qi+1)%quiz.length;showQuiz()};showQuiz();
+
+const truths=['What was your first impression of me?','What small thing I do makes you feel cared for?','Which moment together would you happily relive?','What is one new thing you want us to try together?','What always makes you smile about us?'];
+const dares=['Send your partner a sincere three-line appreciation.','Recreate your favourite photo together.','Give a 20-second hug, if you are together.','Share a song that reminds you of us.','Plan a tiny surprise for each other.'];
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+document.getElementById('truthBtn').onclick=()=>document.getElementById('todPrompt').textContent='💬 Truth: '+pick(truths);
+document.getElementById('dareBtn').onclick=()=>document.getElementById('todPrompt').textContent='✨ Dare: '+pick(dares);
+
+const pairs=[['Sunset walk 🌇','Cosy movie night 🍿'],['Coffee date ☕','Street-food date 🌮'],['Handwritten letter 💌','Surprise playlist 🎶'],['Mountain trip 🏞️','Beach day 🏖️'],['Cook together 🍝','Order favourite food 🍕']];
+let ti=0;function showThis(){document.getElementById('thisQuestion').textContent='Choose your date:';let box=document.getElementById('thisChoices');box.innerHTML='';pairs[ti].forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');let r=document.getElementById('thisResult');r.textContent='You picked: '+a+' — ask your partner to choose too!';r.classList.remove('hidden')};box.appendChild(b)});document.getElementById('thisResult').classList.add('hidden')}
+document.getElementById('nextThis').onclick=()=>{ti=(ti+1)%pairs.length;showThis()};showThis();
+
+const guessQuestions=[{q:'Which little thing makes me smile fastest?',a:'A thoughtful message or an unexpected hug.'},{q:'What would I choose for a simple date?',a:'Unhurried time together.'},{q:'What is one thing I value in our relationship?',a:'Honesty, kindness and listening.'}];let gi=0;
+function showGuess(){document.getElementById('guessQuestion').textContent=guessQuestions[gi].q;document.getElementById('guessInput').value='';document.getElementById('guessResult').classList.add('hidden')}
+document.getElementById('checkGuess').onclick=()=>{let v=document.getElementById('guessInput').value.trim();if(!v){document.getElementById('guessResult').textContent='Write your guess first!';}else{document.getElementById('guessResult').textContent='Your guess: '+v+'. Sample answer: '+guessQuestions[gi].a+' ♡';gi=(gi+1)%guessQuestions.length;}document.getElementById('guessResult').classList.remove('hidden');if(v)setTimeout(showGuess,5000)};showGuess();
+
+const challenges=['Tell each other three things you appreciate.','Take a new selfie together or share a favourite photo.','Send a kind message with no special occasion.','Ask each other one question and listen without interrupting.','Plan one small thing to look forward to together.','Share a song and explain why you chose it.','Say thank you for one little thing from today.'];
+const dayKey=new Date().toISOString().slice(0,10);let challengeIndex=Math.floor(new Date(dayKey).getTime()/86400000)%challenges.length;
+document.getElementById('dailyChallenge').textContent=challenges[challengeIndex];
+if(localStorage.getItem('olw_challenge_'+dayKey)==='yes'){document.getElementById('dailyResult').textContent='Completed today. Proud of you two! 💗';document.getElementById('dailyResult').classList.remove('hidden')}
+document.getElementById('completeChallenge').onclick=()=>{localStorage.setItem('olw_challenge_'+dayKey,'yes');document.getElementById('dailyResult').textContent='Challenge completed! One little step closer. 💗';document.getElementById('dailyResult').classList.remove('hidden')};
+
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
